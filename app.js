@@ -33,7 +33,7 @@ function renderInquiry() {
   const card = (title,fields,kind,id) => `<section class="inquiry-card"><div class="inquiry-card-heading"><h4>${e(title)}</h4>${kind?open(kind,id):''}</div><dl>${fields}</dl></section>`;
   const missing = message => `<p class="inquiry-missing">${e(message)}</p>`;
   const items = rows => (rows || []).map(i=>`${i.item || ''}: ${i.quantity ?? ''} ${i.unit || ''}`).join('; ');
-  const req = request ? card('1. Giấy xin mua · '+(request.code||request.id),field('Ngày xin mua',date(request.requestDate))+field('Phòng ban',request.department)+field('Trạng thái',request.status)+field('Danh mục đề nghị',items(getRequestItems(request)))+field('Giá trị đề nghị',formatMoney(getRequestTotal(request)))+field('Lý do',request.reason),'request',request.id) : missing('Chưa có giấy xin mua liên kết với hợp đồng này.');
+  const req = request ? card('1. Giấy xin mua · '+(request.code||request.id),field('Ngày xin mua',date(request.requestDate))+field('Phòng ban',request.department)+field('Tên chung hàng hóa',request.goodsName)+field('Trạng thái',request.status)+field('Danh mục đề nghị',items(getRequestItems(request)))+field('Giá trị đề nghị',formatMoney(getRequestTotal(request)))+field('Lý do',request.reason),'request',request.id) : missing('Chưa có giấy xin mua liên kết với hợp đồng này.');
   const tenderCards = tenders.map(t=>card('Kết quả đấu thầu',field('Ngày đấu thầu',date(t.tenderDate))+field('Nhà cung cấp được chọn',findSupplier(t.selectedSupplierId)?.name || 'Chưa chọn')+field('Số báo giá',(t.quotes||[]).length)+field('Lý do lựa chọn',t.selectionReason),'tender',t.id)).join('');
   const branches = orders.map(o=>{
     const receipts=state.receipts.filter(r=>r.orderId===o.id), payments=state.payments.filter(p=>!isOtherPayment(p)&&p.orderId===o.id);
@@ -663,6 +663,7 @@ function exportRequestsToExcel() {
     "Số giấy xin mua",
     "Ngày giấy",
     "Phòng ban",
+    "Tên chung hàng hóa",
     "Danh sách mặt hàng",
     "Tổng tiền",
     "Lý do",
@@ -671,6 +672,7 @@ function exportRequestsToExcel() {
     request.code,
     formatDateDisplay(request.requestDate),
     request.department,
+    request.goodsName || "",
     formatItemsForExport(getRequestItems(request)),
     getRequestTotal(request),
     request.reason || "",
@@ -1179,7 +1181,7 @@ function renderRequests() {
       <td><strong>${escapeXml(request.code)}</strong></td>
       <td>${escapeXml(formatDateDisplay(request.requestDate))}</td>
       <td>${escapeXml(request.department)}</td>
-      <td>${getRequestItemSummary(request)}</td>
+      <td>${request.goodsName ? `<strong>${escapeXml(request.goodsName)}</strong><br><small>${getRequestItems(request).length} mặt hàng</small>` : getRequestItemSummary(request)}</td>
       <td>${formatMoney(getRequestTotal(request))}</td>
       <td>${statusBadge(request.status)}</td>
       <td>
@@ -1745,6 +1747,7 @@ function openEditRequest(requestId) {
   document.getElementById("requestCodeInput").value = request.code || "";
   document.getElementById("requestDateInput").value = formatDateDisplay(request.requestDate || currentDateValue());
   document.querySelector('#requestModal [name="department"]').value = request.department || "";
+  document.getElementById("requestGoodsName").value = request.goodsName || "";
   document.querySelector('#requestModal [name="reason"]').value = request.reason || "";
   fillRequestItems(getRequestItems(request));
 }
@@ -2238,6 +2241,7 @@ document.querySelectorAll(".modal").forEach((form) => {
         code: data.code,
         requestDate: toStorageDate(data.requestDate),
         department: data.department,
+        goodsName: (data.goodsName || "").trim(),
         items,
         reason: data.reason
       };
@@ -2594,7 +2598,7 @@ function buildDocumentPrint(kind) {
   function supplier(s) { return field('Nhà cung cấp',s?.name)+field('Mã số thuế',s?.taxCode)+field('Người liên hệ',s?.contact)+field('Điện thoại',s?.phone); }
   if(kind==='request') {
     title='GIẤY XIN MUA HÀNG';
-    body=field('Số giấy',value('code'))+field('Ngày giấy',formatDateDisplay(value('requestDate')))+field('Phòng ban',value('department'))+items('requestItems')+field('Lý do đề nghị',value('reason'));
+    body=field('Số giấy',value('code'))+field('Ngày giấy',formatDateDisplay(value('requestDate')))+field('Phòng ban',value('department'))+field('Tên chung hàng hóa',value('goodsName'))+items('requestItems')+field('Lý do đề nghị',value('reason'));
     signatures=['Người đề nghị','Trưởng phòng ban','Người phê duyệt'];
   } else if(kind==='tender') {
     title='KẾT QUẢ ĐẤU THẦU';landscape=true;
