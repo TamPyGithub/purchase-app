@@ -33,7 +33,7 @@ function renderInquiry() {
   const card = (title,fields,kind,id) => `<section class="inquiry-card"><div class="inquiry-card-heading"><h4>${e(title)}</h4>${kind?open(kind,id):''}</div><dl>${fields}</dl></section>`;
   const missing = message => `<p class="inquiry-missing">${e(message)}</p>`;
   const items = rows => (rows || []).map(i=>`${i.item || ''}: ${i.quantity ?? ''} ${i.unit || ''}`).join('; ');
-  const req = request ? card('1. Giấy xin mua · '+(request.code||request.id),field('Ngày xin mua',date(request.requestDate))+field('Phòng ban',request.department)+field('Tên chung hàng hóa',request.goodsName)+field('Trạng thái',request.status)+field('Danh mục đề nghị',items(getRequestItems(request)))+field('Giá trị đề nghị',formatMoney(getRequestTotal(request)))+field('Lý do',request.reason),'request',request.id) : missing('Chưa có giấy xin mua liên kết với hợp đồng này.');
+  const req = request ? card('1. Giấy xin mua · '+(request.code||request.id),field('Ngày xin mua',date(request.requestDate))+field('Phòng ban',request.department)+field('Tên chung hàng hóa',getRequestGoodsName(request))+field('Trạng thái',request.status)+field('Danh mục đề nghị',items(getRequestItems(request)))+field('Giá trị đề nghị',formatMoney(getRequestTotal(request)))+field('Lý do',request.reason),'request',request.id) : missing('Chưa có giấy xin mua liên kết với hợp đồng này.');
   const tenderCards = tenders.map(t=>card('Kết quả đấu thầu',field('Ngày đấu thầu',date(t.tenderDate))+field('Nhà cung cấp được chọn',findSupplier(t.selectedSupplierId)?.name || 'Chưa chọn')+field('Số báo giá',(t.quotes||[]).length)+field('Lý do lựa chọn',t.selectionReason),'tender',t.id)).join('');
   const branches = orders.map(o=>{
     const receipts=state.receipts.filter(r=>r.orderId===o.id), payments=state.payments.filter(p=>!isOtherPayment(p)&&p.orderId===o.id);
@@ -672,7 +672,7 @@ function exportRequestsToExcel() {
     request.code,
     formatDateDisplay(request.requestDate),
     request.department,
-    request.goodsName || "",
+    getRequestGoodsName(request),
     formatItemsForExport(getRequestItems(request)),
     getRequestTotal(request),
     request.reason || "",
@@ -885,6 +885,7 @@ function fillDocumentAmounts(prefix, record = {}) {
 
 function updateReceiptOrderPreview() {
   const order = findOrder(document.getElementById('receiptOrderSelect').value);
+  document.getElementById('receiptGoodsName').value = getRequestGoodsName(requestForOrder(order));
   const button = document.getElementById('receiptViewOrder');
   const preview = document.getElementById('receiptOrderPreview');
   button.disabled = !order;
@@ -928,6 +929,15 @@ function openEditReceipt(id) {
   updateReceiptOrderPreview();
 }
 
+function getRequestGoodsName(request) {
+  if (!request) return '';
+  if (String(request.goodsName || '').trim()) return request.goodsName.trim();
+  const items = getRequestItems(request);
+  return (items[0]?.item || '') + (items.length > 1 ? ' và các mặt hàng khác' : '');
+}
+function requestForOrder(order) {
+  return findRequest(order?.requestId) || findRequest(findTender(order?.tenderId)?.requestId);
+}
 function getRequestTotal(request) {
   return getRequestItems(request).reduce((sum, item) => sum + Number(item.estimatedPrice || 0), 0);
 }
@@ -1181,7 +1191,7 @@ function renderRequests() {
       <td><strong>${escapeXml(request.code)}</strong></td>
       <td>${escapeXml(formatDateDisplay(request.requestDate))}</td>
       <td>${escapeXml(request.department)}</td>
-      <td>${request.goodsName ? `<strong>${escapeXml(request.goodsName)}</strong><br><small>${getRequestItems(request).length} mặt hàng</small>` : getRequestItemSummary(request)}</td>
+      <td>${getRequestGoodsName(request) ? `<strong>${escapeXml(getRequestGoodsName(request))}</strong><br><small>${getRequestItems(request).length} mặt hàng</small>` : getRequestItemSummary(request)}</td>
       <td>${formatMoney(getRequestTotal(request))}</td>
       <td>${statusBadge(request.status)}</td>
       <td>
@@ -1747,7 +1757,7 @@ function openEditRequest(requestId) {
   document.getElementById("requestCodeInput").value = request.code || "";
   document.getElementById("requestDateInput").value = formatDateDisplay(request.requestDate || currentDateValue());
   document.querySelector('#requestModal [name="department"]').value = request.department || "";
-  document.getElementById("requestGoodsName").value = request.goodsName || "";
+  document.getElementById("requestGoodsName").value = getRequestGoodsName(request);
   document.querySelector('#requestModal [name="reason"]').value = request.reason || "";
   fillRequestItems(getRequestItems(request));
 }
@@ -1971,6 +1981,7 @@ function restoreTenderDraft(draft, newSupplierId = "") {
   showOnlyModal("tenderModal");
   document.getElementById("tenderDate").value = draft.tenderDate || "";
   document.getElementById("tenderRequestSelect").value = draft.requestId || "";
+  document.getElementById("tenderGoodsName").value = getRequestGoodsName(findRequest(draft.requestId));
   document.getElementById("tenderRequestCode").value = draft.requestCode || "";
   document.getElementById("tenderRequestDepartment").value = draft.department || "";
   fillEditableItems("tenderRequestItems", draft.items || []);
@@ -2002,6 +2013,7 @@ function openEditTender(tenderId) {
 
 function fillTenderRequestDetails() {
   const request = findRequest(document.getElementById("tenderRequestSelect").value);
+  document.getElementById("tenderGoodsName").value = getRequestGoodsName(request);
   document.getElementById("tenderRequestCode").value = request?.code || "";
   document.getElementById("tenderRequestDepartment").value = request?.department || "";
   fillEditableItems("tenderRequestItems", request ? getRequestItems(request) : []);
@@ -2010,6 +2022,7 @@ function fillTenderRequestDetails() {
 
 function applyTenderSuggestionToOrder() {
   const tender = findTender(document.getElementById("orderTenderSelect").value);
+  document.getElementById("orderGoodsName").value = getRequestGoodsName(findRequest(tender?.requestId));
   const hint = document.getElementById("orderTenderHint");
 
   if (!tender) {
@@ -2034,6 +2047,7 @@ function openEditOrder(orderId) {
 
   showOnlyModal("orderModal");
   editingOrderId = orderId;
+  document.getElementById("orderGoodsName").value = getRequestGoodsName(requestForOrder(order));
   document.getElementById("contractNoInput").value = order.contractNo || order.code || "";
   const tenderId = order.tenderId || findTenderByRequest(order.requestId)?.id || "";
   fillOrderTenderOptions(tenderId);
@@ -2448,6 +2462,7 @@ document.querySelectorAll(".modal").forEach((form) => {
       if (orderDraft) {
         fillOrderTenderOptions(orderDraft.tenderId);
         document.getElementById("orderTenderSelect").value = orderDraft.tenderId || "";
+        document.getElementById("orderGoodsName").value = getRequestGoodsName(findRequest(findTender(orderDraft.tenderId)?.requestId));
         document.querySelector('#orderModal [name="orderDate"]').value = formatDateDisplay(orderDraft.orderDate);
         document.querySelector('#orderModal [name="expectedDate"]').value = formatDateDisplay(orderDraft.expectedDate);
         fillEditableItems("orderItems", orderDraft.items || []);
@@ -2602,7 +2617,7 @@ function buildDocumentPrint(kind) {
     signatures=['Người đề nghị','Trưởng phòng ban','Người phê duyệt'];
   } else if(kind==='tender') {
     title='KẾT QUẢ ĐẤU THẦU';landscape=true;
-    body=field('Ngày đấu thầu',formatDateDisplay(value('tenderDate')))+field('Số giấy xin mua',value('requestCode'))+field('Phòng ban',value('department'))+'<h3>Danh mục mua hàng</h3>'+items('tenderRequestItems');
+    body=field('Ngày đấu thầu',formatDateDisplay(value('tenderDate')))+field('Số giấy xin mua',value('requestCode'))+field('Phòng ban',value('department'))+field('Tên chung hàng hóa',text('tenderGoodsName'))+'<h3>Danh mục mua hàng</h3>'+items('tenderRequestItems');
     const rows=[...document.querySelectorAll('#tenderQuotes tr')].map((row,i)=>{
       const get=n=>row.querySelector('[name="'+n+'"]')?.value||'';const s=findSupplier(get('supplierId'));
       return [i+1,s?.name||'—',s?.taxCode||'—',money(parseNumber(get('price'))),get('deliveryDays'),get('paymentTerm'),get('note'),row.querySelector('[name="selectedQuote"]')?.checked?'Được chọn':''];
@@ -2611,11 +2626,11 @@ function buildDocumentPrint(kind) {
     signatures=['Người lập','Đại diện xét thầu','Người phê duyệt'];
   } else if(kind==='order') {
     title='HỢP ĐỒNG MUA HÀNG';const tender=findTender(value('tenderId')),request=findRequest(tender?.requestId);
-    body=field('Số hợp đồng',value('contractNo'))+field('Ngày hợp đồng',formatDateDisplay(value('orderDate')))+field('Giấy xin mua',request?.code)+field('Ngày đấu thầu',formatDateDisplay(tender?.tenderDate))+field('Phòng ban',request?.department)+supplier(findSupplier(value('supplierId')))+field('Ngày giao dự kiến',formatDateDisplay(value('expectedDate')))+items('orderItems',true);
+    body=field('Số hợp đồng',value('contractNo'))+field('Ngày hợp đồng',formatDateDisplay(value('orderDate')))+field('Giấy xin mua',request?.code)+field('Ngày đấu thầu',formatDateDisplay(tender?.tenderDate))+field('Phòng ban',request?.department)+supplier(findSupplier(value('supplierId')))+field('Ngày giao dự kiến',formatDateDisplay(value('expectedDate')))+field('Tên chung hàng hóa',text('orderGoodsName'))+items('orderItems',true);
     signatures=['Người lập','Đại diện bên mua','Đại diện nhà cung cấp'];
   } else if(kind==='receipt') {
     title='BIÊN BẢN NGHIỆM THU HÀNG';const order=findOrder(value('orderId'));
-    body=field('Số hợp đồng',order?.contractNo||order?.code)+supplier(findSupplier(order?.supplierId))+field('Ngày nhận',formatDateDisplay(value('receivedDate')))+field('Chủ nhiệm nghiệm thu',value('acceptanceChair'))+'<h3>Danh mục thực nhận</h3>'+items('receiptItems',true)+field('Kết quả nghiệm thu',value('condition'))+field('Kết luận của hội đồng nghiệm thu',value('conclusion'));
+    body=field('Số hợp đồng',order?.contractNo||order?.code)+supplier(findSupplier(order?.supplierId))+field('Ngày nhận',formatDateDisplay(value('receivedDate')))+field('Chủ nhiệm nghiệm thu',value('acceptanceChair'))+field('Tên chung hàng hóa',text('receiptGoodsName'))+'<h3>Danh mục thực nhận</h3>'+items('receiptItems',true)+field('Kết quả nghiệm thu',value('condition'))+field('Kết luận của hội đồng nghiệm thu',value('conclusion'));
     signatures=['Chủ nhiệm nghiệm thu','Đại diện giao hàng','Đại diện nhận hàng'];
   } else if(kind==='payment') {
     title='CHỨNG TỪ THANH TOÁN';const other=value('paymentType')==='other',order=other?null:findOrder(value('orderId'));
