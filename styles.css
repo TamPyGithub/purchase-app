@@ -1070,6 +1070,35 @@ textarea {
 #tendersView th:nth-child(6), #tendersTable td:nth-child(6),
 #ordersView th:nth-child(6), #ordersTable td:nth-child(6),
 #receiptsView th:nth-child(6), #receiptsTable td:nth-child(6) { text-align: right; }
+#requestsView .table-wrap > table { table-layout:fixed; min-width:1200px; }
+#paymentsView .table-wrap > table { table-layout:fixed; min-width:2200px; }
+:is(#requestsView, #paymentsView) :is(th, td) { vertical-align:top; overflow-wrap:anywhere; }
+#requestsView th:nth-child(1) { width:10%; }
+#requestsView th:nth-child(2) { width:9%; }
+#requestsView th:nth-child(3) { width:13%; }
+#requestsView th:nth-child(4) { width:30%; }
+#requestsView th:nth-child(5) { width:14%; }
+#requestsView th:nth-child(6) { width:9%; }
+#requestsView th:nth-child(7) { width:15%; }
+:is(#requestsView, #paymentsView) .row-actions { flex-wrap:wrap; justify-content:flex-start; }
+#paymentsView th:nth-child(1) { width:5%; }
+#paymentsView th:nth-child(2) { width:14%; }
+#paymentsView th:nth-child(3) { width:6%; }
+#paymentsView th:nth-child(4), #paymentsView th:nth-child(5),
+#paymentsView th:nth-child(9), #paymentsView th:nth-child(11),
+#paymentsView th:nth-child(12), #paymentsView th:nth-child(14) { width:5%; }
+#paymentsView th:nth-child(6) { width:8%; }
+#paymentsView th:nth-child(7), #paymentsView th:nth-child(13) { width:7%; }
+#paymentsView th:nth-child(8) { width:6%; }
+#paymentsView th:nth-child(10) { width:17%; }
+#requestsTable td:nth-child(2), #requestsTable td:nth-child(5),
+#paymentsTable td:nth-child(4), #paymentsTable td:nth-child(5),
+#paymentsTable td:nth-child(6), #paymentsTable td:nth-child(9),
+#paymentsTable td:nth-child(11), #paymentsTable td:nth-child(12) {
+  white-space:nowrap; overflow-wrap:normal; font-variant-numeric:tabular-nums;
+}
+#requestsView th:nth-child(5), #requestsTable td:nth-child(5),
+#paymentsView th:nth-child(6), #paymentsTable td:nth-child(6) { text-align:right; }
 .inquiry-branch { margin-top:24px; padding-top:8px; border-top:2px solid #dce5dc; }
 .inquiry-missing { background:#fff7e4; border-left:3px solid #bb8225; padding:12px; border-radius:4px; }
 @media(max-width:650px) { .inquiry-card dl {grid-template-columns:1fr} .inquiry-timeline {padding-left:10px} }
