@@ -1044,20 +1044,21 @@ textarea {
 #ordersView th:nth-child(1) { width: 12%; }
 #ordersView th:nth-child(2) { width: 17%; }
 #ordersView th:nth-child(3) { width: 9%; }
-#ordersView th:nth-child(4) { width: 22%; }
+#ordersView th:nth-child(4) { width: 20%; }
 #ordersView th:nth-child(5) { width: 9%; }
 #ordersView th:nth-child(6) { width: 12%; }
 #ordersView th:nth-child(7) { width: 7%; }
-#ordersView th:nth-child(8) { width: 12%; }
-#receiptsView .table-wrap > table { min-width: 1400px; }
+#ordersView th:nth-child(8) { width: 14%; }
+#ordersView .row-actions { flex-wrap: wrap; justify-content: flex-start; }
+#receiptsView .table-wrap > table { min-width: 1320px; }
 #receiptsView th:nth-child(1) { width: 12%; }
-#receiptsView th:nth-child(2) { width: 21%; }
+#receiptsView th:nth-child(2) { width: 19%; }
 #receiptsView th:nth-child(3) { width: 8%; }
 #receiptsView th:nth-child(4) { width: 11%; }
-#receiptsView th:nth-child(5) { width: 17%; }
+#receiptsView th:nth-child(5) { width: 16%; }
 #receiptsView th:nth-child(6) { width: 12%; }
 #receiptsView th:nth-child(7) { width: 6%; }
-#receiptsView th:nth-child(8) { width: 6%; }
+#receiptsView th:nth-child(8) { width: 9%; }
 #receiptsView th:nth-child(9) { width: 7%; }
 #tendersTable td:nth-child(1), #ordersTable td:nth-child(5),
 #receiptsTable td:nth-child(3), #tendersTable td:nth-child(6),
