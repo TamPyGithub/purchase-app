@@ -1022,6 +1022,53 @@ textarea {
 .inquiry-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; margin-bottom:0; }
 .inquiry-card dt { font-size:12px; color:#626e66; }
 .inquiry-card dd { margin:4px 0 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+
+/* Purchase lists: readable goods names, intact amounts and dates. */
+:is(#tendersView, #ordersView, #receiptsView) .table-wrap > table {
+  table-layout: fixed;
+  min-width: 1320px;
+}
+:is(#tendersView, #ordersView, #receiptsView) :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#tendersView th:nth-child(1) { width: 8%; }
+#tendersView th:nth-child(2) { width: 9%; }
+#tendersView th:nth-child(3) { width: 22%; }
+#tendersView th:nth-child(4) { width: 6%; }
+#tendersView th:nth-child(5) { width: 17%; }
+#tendersView th:nth-child(6) { width: 12%; }
+#tendersView th:nth-child(7) { width: 11%; }
+#tendersView th:nth-child(8) { width: 7%; }
+#tendersView th:nth-child(9) { width: 8%; }
+#ordersView th:nth-child(1) { width: 12%; }
+#ordersView th:nth-child(2) { width: 17%; }
+#ordersView th:nth-child(3) { width: 9%; }
+#ordersView th:nth-child(4) { width: 22%; }
+#ordersView th:nth-child(5) { width: 9%; }
+#ordersView th:nth-child(6) { width: 12%; }
+#ordersView th:nth-child(7) { width: 7%; }
+#ordersView th:nth-child(8) { width: 12%; }
+#receiptsView .table-wrap > table { min-width: 1400px; }
+#receiptsView th:nth-child(1) { width: 12%; }
+#receiptsView th:nth-child(2) { width: 21%; }
+#receiptsView th:nth-child(3) { width: 8%; }
+#receiptsView th:nth-child(4) { width: 11%; }
+#receiptsView th:nth-child(5) { width: 17%; }
+#receiptsView th:nth-child(6) { width: 12%; }
+#receiptsView th:nth-child(7) { width: 6%; }
+#receiptsView th:nth-child(8) { width: 6%; }
+#receiptsView th:nth-child(9) { width: 7%; }
+#tendersTable td:nth-child(1), #ordersTable td:nth-child(5),
+#receiptsTable td:nth-child(3), #tendersTable td:nth-child(6),
+#ordersTable td:nth-child(6), #receiptsTable td:nth-child(6) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+#tendersView th:nth-child(6), #tendersTable td:nth-child(6),
+#ordersView th:nth-child(6), #ordersTable td:nth-child(6),
+#receiptsView th:nth-child(6), #receiptsTable td:nth-child(6) { text-align: right; }
 .inquiry-branch { margin-top:24px; padding-top:8px; border-top:2px solid #dce5dc; }
 .inquiry-missing { background:#fff7e4; border-left:3px solid #bb8225; padding:12px; border-radius:4px; }
 @media(max-width:650px) { .inquiry-card dl {grid-template-columns:1fr} .inquiry-timeline {padding-left:10px} }
