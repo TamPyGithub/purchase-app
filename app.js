@@ -1209,12 +1209,13 @@ function renderRequests() {
 function renderOrders() {
   document.getElementById("ordersTable").innerHTML = state.orders.map((order) => {
     const supplier = findSupplier(order.supplierId);
-    const request = findRequest(order.requestId);
+    const request = requestForOrder(order);
     return `
       <tr>
         <td><strong>${escapeXml(order.contractNo || order.code)}</strong></td>
         <td>${escapeXml(supplier?.name || "Không rõ")}</td>
         <td>${escapeXml(request?.code || "Không rõ")}</td>
+        <td>${escapeXml(getRequestGoodsName(request) || '—')}</td>
         <td>${escapeXml(formatDateDisplay(order.expectedDate))}</td>
         <td>${formatMoney(getOrderTotal(order))}</td>
         <td>${statusBadge(order.status)}</td>
@@ -1238,6 +1239,7 @@ function renderTenders() {
     return `
       <tr><td>${escapeXml(formatDateDisplay(tender.tenderDate) || "Chưa có ngày")}</td>
         <td><strong>${escapeXml(request?.code || "Không rõ")}</strong><br><small>${escapeXml(request?.department || "")}</small></td>
+        <td>${escapeXml(getRequestGoodsName(request) || '—')}</td>
         <td>${tender.quotes?.length || 0}</td>
         <td>${escapeXml(supplier?.name || "Chưa chọn")}</td>
         <td>${selectedQuote ? formatMoney(selectedQuote.price) : ""}</td>
@@ -1282,6 +1284,7 @@ function renderReceipts() {
     return `
       <tr>
         <td><strong>${escapeXml(order?.contractNo || order?.code || "Không rõ")}</strong></td>
+        <td>${escapeXml(getRequestGoodsName(requestForOrder(order)) || '—')}</td>
         <td>${escapeXml(formatDateDisplay(receipt.receivedDate))}</td>
         <td>${escapeXml(receipt.acceptanceChair || '')}</td>
         <td>${receipt.items ? receipt.items.map(item => escapeXml(item.item) + ': ' + escapeXml(item.quantity) + ' ' + escapeXml(item.unit)).join('<br>') : escapeXml(receipt.receivedQty + ' (dữ liệu cũ)')}</td>
