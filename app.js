@@ -2562,6 +2562,38 @@ document.body.addEventListener("click", (event) => {
 
 onlineStart();
 
+// A second scrollbar keeps wide payment columns reachable above the long list.
+(() => {
+  const tableWrap = document.querySelector('#paymentsView .table-wrap');
+  const table = tableWrap.querySelector('table');
+  const topScroll = document.createElement('div');
+  topScroll.className = 'payment-top-scroll';
+  topScroll.tabIndex = 0;
+  topScroll.setAttribute('role', 'region');
+  topScroll.setAttribute('aria-label', 'Cuộn ngang danh sách chứng từ thanh toán');
+  topScroll.style.cssText = 'overflow-x:auto;overflow-y:hidden;height:20px;margin:8px 0;';
+  const track = document.createElement('div');
+  track.style.height = '1px';
+  topScroll.append(track);
+  tableWrap.before(topScroll);
+  topScroll.addEventListener('scroll', () => {
+    if (tableWrap.scrollLeft !== topScroll.scrollLeft) tableWrap.scrollLeft = topScroll.scrollLeft;
+  });
+  tableWrap.addEventListener('scroll', () => {
+    if (topScroll.scrollLeft !== tableWrap.scrollLeft) topScroll.scrollLeft = tableWrap.scrollLeft;
+  });
+  const resize = new ResizeObserver(() => {
+    track.style.width = table.scrollWidth + 'px';
+    topScroll.scrollLeft = tableWrap.scrollLeft;
+  });
+  resize.observe(table);
+  resize.observe(tableWrap);
+})();
+
+document.querySelectorAll('.modal-header button').forEach(button => {
+  if (button.textContent.trim() === '×') button.textContent = '× Đóng';
+});
+
 document.getElementById('receiptOrderSelect').addEventListener('change', fillReceiptFromOrder);
 document.getElementById('receiptViewOrder').addEventListener('click', () => {
   const preview = document.getElementById('receiptOrderPreview');
