@@ -2567,20 +2567,63 @@ onlineStart();
   const main = document.querySelector('main');
   const controls = new Map();
   const printStyle = document.createElement('style');
-  printStyle.textContent = '@media print { .table-top-scroll { display:none !important; } }';
+  printStyle.textContent = '@media print { .table-top-scroll, .table-pinned-header { display:none !important; } }';
   document.head.append(printStyle);
+  let headerFrame = 0;
+  function updateHeaders() {
+    headerFrame = 0;
+    for (const [wrap, control] of controls) {
+      const {table, header, pinned, copy} = control;
+      const bounds = wrap.getBoundingClientRect();
+      const original = header.getBoundingClientRect();
+      const edge = Math.max(0, bounds.top);
+      const show = bounds.width > 0 && original.top < edge && bounds.bottom > edge;
+      pinned.hidden = !show;
+      if (!show) continue;
+      pinned.style.left = (bounds.left + wrap.clientLeft) + 'px';
+      pinned.style.top = Math.min(edge, bounds.bottom - original.height) + 'px';
+      pinned.style.width = wrap.clientWidth + 'px';
+      pinned.style.height = original.height + 'px';
+      copy.style.width = table.getBoundingClientRect().width + 'px';
+      copy.style.transform = 'translateX(' + (-wrap.scrollLeft) + 'px)';
+      const cells = header.querySelectorAll('th,td');
+      copy.querySelectorAll('th,td').forEach((cell, i) => {
+        cell.style.width = cells[i].getBoundingClientRect().width + 'px';
+        cell.style.height = cells[i].getBoundingClientRect().height + 'px';
+      });
+    }
+  }
+  function scheduleHeaders() {
+    if (!headerFrame) headerFrame = requestAnimationFrame(updateHeaders);
+  }
+  document.addEventListener('scroll', scheduleHeaders, true);
+  window.addEventListener('resize', scheduleHeaders);
   function refresh() {
     for (const [wrap, control] of controls) {
       if (!wrap.isConnected) {
         control.resize.disconnect();
         control.top.remove();
+        control.pinned.remove();
         controls.delete(wrap);
       }
     }
     main.querySelectorAll('.view > .table-wrap, .report-table-wrap, .inquiry-results').forEach(wrap => {
       if (controls.has(wrap)) return;
       const table = wrap.querySelector('table');
-      if (!table) return;
+      const header = table?.querySelector('thead');
+      if (!header) return;
+      const pinned = document.createElement('div');
+      pinned.className = 'table-pinned-header';
+      pinned.hidden = true;
+      pinned.setAttribute('aria-hidden', 'true');
+      pinned.style.cssText = 'position:fixed;overflow:hidden;z-index:20;background:#f7f9f5;pointer-events:none;box-shadow:0 2px 3px #0002;';
+      const copy = document.createElement('table');
+      copy.className = table.className;
+      copy.style.cssText = 'table-layout:fixed;min-width:0!important;margin:0;';
+      copy.append(header.cloneNode(true));
+      copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+      pinned.append(copy);
+      wrap.before(pinned);
       const top = document.createElement('div');
       top.className = 'table-top-scroll';
       top.tabIndex = 0;
@@ -2601,11 +2644,13 @@ onlineStart();
         track.style.width = wrap.scrollWidth + 'px';
         top.hidden = wrap.clientWidth === 0 || wrap.scrollWidth <= wrap.clientWidth + 1;
         top.scrollLeft = wrap.scrollLeft;
+        scheduleHeaders();
       });
-      controls.set(wrap, {top, resize});
+      controls.set(wrap, {top, resize, table, header, pinned, copy});
       resize.observe(table);
       resize.observe(wrap);
     });
+    scheduleHeaders();
   }
   refresh();
   // Reports and query results replace their tables when filters change.
