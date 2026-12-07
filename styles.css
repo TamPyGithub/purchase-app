@@ -987,23 +987,22 @@ textarea {
  @media print {
   .report-paper .summary-report th,.report-paper .summary-report td { font-size:8pt; }
  }
-.report-paper .payment-report { min-width:1250px; table-layout:fixed; }
-.payment-report th:nth-child(1) { width:3%; }
-.payment-report th:nth-child(2) { width:15%; }
-.payment-report th:nth-child(3) { width:7%; }
-.payment-report th:nth-child(4) { width:9%; }
-.payment-report th:nth-child(5) { width:13%; }
-.payment-report th:nth-child(6),.payment-report th:nth-child(7) { width:10%; }
-.payment-report th:nth-child(8),.payment-report th:nth-child(9),.payment-report th:nth-child(10) { width:9%; }
-.payment-report th:nth-child(11) { width:6%; }
-.report-paper .payment-report td:nth-child(6),
-.report-paper .payment-report td:nth-child(7) { white-space:pre; overflow-wrap:normal; }
+.report-paper .payment-report { min-width:1600px; table-layout:fixed; }
+.payment-report th:nth-child(1) { width:2%; }
+.payment-report th:nth-child(2) { width:12%; }
+.payment-report th:nth-child(3) { width:6%; }
+.payment-report th:nth-child(4) { width:6%; }
+.payment-report th:nth-child(5) { width:10%; }
+.payment-report th:nth-child(6) { width:7%; }
+.payment-report th:nth-child(7) { width:10%; }
+.payment-report th:nth-child(8),.payment-report th:nth-child(9) { width:9%; }
+.payment-report th:nth-child(10),.payment-report th:nth-child(11),.payment-report th:nth-child(12) { width:8%; }
+.payment-report th:nth-child(13) { width:5%; }
 .report-paper .payment-report td:nth-child(8),
-.report-paper .payment-report td:nth-child(9),
-.report-paper .payment-report td:nth-child(10) { white-space:nowrap; overflow-wrap:normal; text-align:right; font-variant-numeric:tabular-nums; }
-.report-paper .payment-report th:nth-child(8),
-.report-paper .payment-report th:nth-child(9),
-.report-paper .payment-report th:nth-child(10) { text-align:right; }
+.report-paper .payment-report td:nth-child(9) { white-space:pre; overflow-wrap:normal; }
+.report-paper .payment-report th:nth-child(10),
+.report-paper .payment-report th:nth-child(11),
+.report-paper .payment-report th:nth-child(12) { text-align:right; }
 @media print {
  .report-paper .payment-report { min-width:0; }
  .report-paper .payment-report th,.report-paper .payment-report td { font-size:8pt; }
