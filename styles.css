@@ -1072,14 +1072,16 @@ textarea {
 #requestsView .table-wrap > table { table-layout:fixed; min-width:1200px; }
 #paymentsView .table-wrap > table { table-layout:fixed; min-width:2200px; }
 :is(#requestsView, #paymentsView) :is(th, td) { vertical-align:top; overflow-wrap:anywhere; }
-#requestsView th:nth-child(1) { width:10%; }
-#requestsView th:nth-child(2) { width:9%; }
-#requestsView th:nth-child(3) { width:13%; }
-#requestsView th:nth-child(4) { width:30%; }
-#requestsView th:nth-child(5) { width:14%; }
-#requestsView th:nth-child(6) { width:9%; }
-#requestsView th:nth-child(7) { width:15%; }
+#requestsView th:nth-child(1) { width:130px; }
+#requestsView th:nth-child(2) { width:120px; }
+#requestsView th:nth-child(3) { width:180px; }
+#requestsView th:nth-child(4) { width:auto; }
+#requestsView th:nth-child(5) { width:160px; }
+#requestsView th:nth-child(6) { width:120px; }
+#requestsView th:nth-child(7) { width:250px; }
 :is(#requestsView, #paymentsView) .row-actions { flex-wrap:wrap; justify-content:flex-start; }
+#requestsView .row-actions { flex-wrap:nowrap; white-space:nowrap; }
+#requestsView .row-actions > button { flex-shrink:0; }
 #paymentsView th:nth-child(1) { width:5%; }
 #paymentsView th:nth-child(2) { width:14%; }
 #paymentsView th:nth-child(3) { width:6%; }
