@@ -947,6 +947,22 @@ textarea {
 .period-filter,.report-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:end; padding:14px; margin-bottom:16px; background:#fff; border:1px solid var(--line); border-radius:10px; }
 .period-filter label,.report-controls label { display:grid; gap:5px; font-size:13px; }
 #periodStatus { flex-basis:100%; margin:0; font-size:12px; color:var(--muted); }
+/* Compact filters keep labels visible and retain wrapping on smaller screens. */
+#periodFilter { gap:6px 10px; align-items:center; padding:7px 10px; margin-bottom:8px; }
+#periodFilter label { display:flex; align-items:center; gap:5px; font-size:12px; white-space:nowrap; }
+#periodFilter :is(input, select, button) { min-height:30px; height:30px; padding:4px 7px; font-size:12px; }
+#periodPreset { width:108px; }
+#periodFilter input[type="date"] { width:125px; }
+#periodPaymentDate { width:150px; }
+#periodMissing { width:126px; }
+#periodStatus { line-height:1.35; }
+#periodStatus:empty, .search-status:empty { display:none; }
+.main-search { gap:6px; padding:6px 10px; margin-bottom:8px; }
+.main-search label { font-size:12px; }
+.main-search input, .main-search .primary-button, .main-search .ghost-button { min-height:30px; height:30px; padding:4px 9px; font-size:12px; }
+@media (max-width:1100px) {
+  #periodFilter label { display:grid; gap:3px; }
+}
 .report-paper { padding:22px; background:white; border:1px solid var(--line); }
 .report-paper header { text-align:center; }
 .report-paper header p { margin:6px 0; }
