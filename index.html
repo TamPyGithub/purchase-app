@@ -5,7 +5,101 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Theo dõi mua hàng</title>
     <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./online.css" /></head>
+  <link rel="stylesheet" href="./online.css" /><style>
+@media screen {
+:root{--ink:#183332;--green:#087562;--green-dark:#075748;--muted:#526967;--line:#d8e4e2;--bg:#eff4f4;--shadow:none;--blue:#32759a}
+body{font:14px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.app-shell{display:block}
+.sidebar{position:static;display:block;background:#0c3937;padding:0}
+.brand,.sidebar-footer{display:none}
+.nav-list{display:flex;overflow-x:auto;gap:2px;padding:0 1.1vw;scrollbar-width:thin}
+.nav-item{flex:1 0 auto;display:flex;gap:7px;justify-content:center;align-items:center;min-height:44px;border-radius:0;padding:0 9px;font-size:13px;font-weight:500;color:#daeeea;white-space:nowrap}
+.nav-item.active{background:#185651;box-shadow:inset 0 -3px #73e4b8;color:white;font-weight:650}
+.nav-item svg{width:17px;height:17px;flex:none;color:#9ed5c6}
+.main{padding:0 clamp(10px,1.4vw,26px) 24px}
+.topbar{margin:0;min-height:64px;flex-wrap:wrap;gap:8px;padding:10px 0}
+.topbar>div:first-child{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar h2{margin:0;font-size:23px;letter-spacing:-.5px;font-weight:650}
+.topbar .eyebrow{display:flex;gap:8px;align-items:center;color:#0b544b;font-size:16px;letter-spacing:.25px;border-right:1px solid #bdceca;padding-right:18px}
+.eyebrow svg{width:32px;height:32px}
+.topbar-actions{gap:8px}
+#cloudStatus{border:0;background:transparent;font-size:12px;color:#496562;font-weight:500;padding:0}
+#cloudStatus:before,.status:before{content:"";display:inline-block;border-radius:50%;width:6px;height:6px;background:currentColor;margin-right:6px}
+button,input,select,textarea,.primary-button,.ghost-button,.mini-button{border-radius:6px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #45ad9c;outline-offset:1px}
+.ghost-button:hover,.mini-button:hover{background:#e4f4ef;border-color:#89b9ac}
+.topbar button,.view .section-toolbar .primary-button{min-height:33px;padding:5px 13px;font-size:13px}
+#periodFilter,.main-search{border-radius:0;background:transparent;border:none;padding:0;margin-bottom:10px}
+#periodFilter{gap:6px 12px;padding-bottom:10px;border-bottom:1px solid #d1deda}
+#periodFilter label,.main-search label{font-weight:600;color:#435e5c}
+#periodFilter :is(input,select),.main-search input{border:1px solid #cddcda;border-radius:6px;background:white;color:#183332;font-weight:400;font-size:13px}
+#periodFilter input[type=date]{width:133px}
+#periodPaymentDate{width:162px}
+#periodMissing{width:138px}
+.main-search input{max-width:480px}
+.list-tools{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.list-tools .main-search{flex:1 1 480px;margin:0}
+.list-tools .section-toolbar{margin:0}
+.list-tools .section-toolbar>div{display:none}
+.list-tools .payment-type-filter{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;margin:0}
+.payment-type-filter select{min-height:32px;padding:4px}
+.table-top-scroll{margin:0 0 3px!important}
+.view .table-wrap{border-radius:9px;border-color:#cbdcda}
+.view :is(.table-wrap,.table-pinned-header,.report-table-wrap) th{background:#dcebe8;text-transform:none;color:#244946;font-size:13px;font-weight:650;letter-spacing:0;padding:9px 10px}
+.view>.table-wrap td{padding:7px 10px;line-height:1.4;vertical-align:middle;font-size:13px;border-color:#e1ebe9}
+.view>.table-wrap tbody tr:nth-child(even){background:#f8fbfb}
+.view>.table-wrap tbody tr:hover{background:#e9f6f0}
+.view>.table-wrap td:first-child strong{color:#066b5b;font-weight:650}
+#requestsTable td:nth-child(4) strong{font-weight:600}
+#requestsTable td:nth-child(4) br{display:none}
+#requestsTable td:nth-child(4) small{margin-left:9px;color:#617673;font-size:12px;white-space:nowrap}
+#requestsTable td:nth-child(5){font-weight:600}
+.view .mini-button{background:transparent;font-weight:550;color:#2b5050;border:1px solid #d5e2e0;min-height:27px}
+.view .mini-button:hover{background:#deeee9}
+.view .danger-button{color:#a03935}
+.view [data-action="approve-request"]{color:#086651;background:#e9f6f0;border-color:#c4e4d7}
+.view .status{font-weight:600;white-space:nowrap}
+#requestsView .table-wrap>table{min-width:1060px}
+#requestsView th:nth-child(1){width:125px}
+#requestsView th:nth-child(2){width:110px}
+#requestsView th:nth-child(3){width:15%}
+#requestsView th:nth-child(7){width:228px}
+#dashboardView .metric-card{padding:14px 16px;border-top:3px solid #328476}
+#dashboardView .metric-card:first-child{border-top-color:#c88b31}
+#dashboardView .metric-card strong{font-size:clamp(18px,1.6vw,26px);margin:4px 0}
+#dashboardView .metric-card small{color:var(--muted);font-weight:400}
+#dashboardView .panel{padding:15px}
+#dashboardView .bar-track{height:6px;background:#e4eeec}
+#dashboardView .bar-list{gap:14px}
+#dashboardView .panel-header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.modal-header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.modal-backdrop{background:rgba(8,40,38,.42)}
+@media(max-width:1300px){.nav-item{font-size:12px;padding:0 7px;gap:5px}.nav-item svg{width:15px}#periodFilter label{display:grid;gap:3px}}
+@media(max-width:1100px){.nav-list{display:grid;grid-template-columns:repeat(3,1fr);padding:4px}.nav-item{min-height:33px;justify-content:start}.topbar>div:first-child{gap:8px}.topbar-actions{justify-content:flex-start}}
+@media(max-width:650px){.nav-list{display:flex}.nav-item{min-height:40px}.topbar{align-items:start}.topbar h2{font-size:20px}.topbar .eyebrow{font-size:14px;border:0}.main-search label{width:auto}.main-search input{flex-basis:70%}#periodFilter{gap:6px}.list-tools{gap:6px}#dashboardView .metrics-grid{grid-template-columns:1fr}.list-tools .payment-type-filter{flex-wrap:wrap}}
+}
+@media print{.list-tools{display:none!important}}
+@media screen {
+#onlineAccount{padding:4px 1.4vw;gap:7px;color:var(--muted);font-size:12px}
+#onlineAccount button{min-height:27px;padding:3px 9px;font-size:12px}
+#onlineAccount #onlineUser{margin-right:auto;overflow-wrap:anywhere}
+.main:has(#requestsView.active) #quickRequestBtn{display:none}
+.view:has(>.section-toolbar)>.section-toolbar>div{display:none}
+.view.active:has(>.section-toolbar){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:12px}
+.view>.section-toolbar{grid-column:3;grid-row:1;margin-bottom:10px}
+.view>.main-search{grid-column:1/3;grid-row:1}
+#paymentsView>.main-search{grid-column:1}
+.view>.payment-type-filter{grid-row:1;grid-column:2;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;margin-bottom:10px;min-width:0}
+.view.active:has(>.section-toolbar)>:is(.table-wrap,.table-top-scroll,.table-pinned-header){grid-column:1/-1;min-width:0}
+.view>.table-wrap tbody td{vertical-align:middle}
+@media(max-width:1050px){
+.view.active:has(>.section-toolbar){display:block}
+.view>.section-toolbar{align-items:start}
+#onlineAccount button,#periodFilter button{width:auto}
+}
+}
+
+</style></head>
   <body>
   <section id="onlineLogin" aria-label="Đăng nhập">
     <form id="onlineLoginForm">
@@ -46,15 +140,15 @@
         </div>
 
         <nav class="nav-list" id="navList">
-          <button class="nav-item active" data-view="dashboard" type="button">Tổng quan</button>
-          <button class="nav-item" data-view="requests" type="button">Giấy xin mua hàng</button>
-          <button class="nav-item" data-view="tenders" type="button">Kết quả đấu thầu</button>
-          <button class="nav-item" data-view="orders" type="button">Hợp đồng mua hàng</button>
-          <button class="nav-item" data-view="suppliers" type="button">Nhà cung cấp</button>
-          <button class="nav-item" data-view="receipts" type="button">Nghiệm thu hàng</button>
-          <button class="nav-item" data-view="payments" type="button">Chứng từ thanh toán</button>
-        <button class="nav-item" data-view="reports" type="button">Báo cáo</button>
-        <button class="nav-item" data-view="inquiry" type="button">Truy vấn dữ liệu</button>
+          <button class="nav-item active" data-view="dashboard" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tổng quan</button>
+          <button class="nav-item" data-view="requests" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h6M14 3v5h5"/></svg>Giấy xin mua hàng</button>
+          <button class="nav-item" data-view="tenders" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16V9h3v7zm6 0V4h3v12zm6 0v-6h3v6z"/></svg>Kết quả đấu thầu</button>
+          <button class="nav-item" data-view="orders" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H4v17h15v-8M10 15l1-4 8-8 3 3-8 8z"/></svg>Hợp đồng mua hàng</button>
+          <button class="nav-item" data-view="suppliers" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l10-4v18m0-12h8v12H3M7 10h2m-2 4h2m8 0h1"/></svg>Nhà cung cấp</button>
+          <button class="nav-item" data-view="receipts" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3h8v4H8zM8 14l3 3 6-6"/></svg>Nghiệm thu hàng</button>
+          <button class="nav-item" data-view="payments" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 10h20M6 15h4"/></svg>Chứng từ thanh toán</button>
+        <button class="nav-item" data-view="reports" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18h17M9 16v-5m5 5V5m5 11V8"/></svg>Báo cáo</button>
+        <button class="nav-item" data-view="inquiry" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg>Truy vấn dữ liệu</button>
         </nav>
 
         <div class="sidebar-footer">
@@ -66,7 +160,7 @@
       <main class="main">
         <header class="topbar">
           <div>
-            <p class="eyebrow">TAMKTVD workspace</p>
+            <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#087562"/><path d="M7 9h18M16 9v15M8 15l8 9 9-11" stroke="white" fill="none" stroke-width="2.6"/></svg>TAMKTVD workspace</p>
             <h2 id="pageTitle">Tổng quan</h2>
           </div>
           <div class="topbar-actions">
@@ -146,7 +240,7 @@
                   <th>Mặt hàng</th>
                   <th>Ước tính</th>
                   <th>Trạng thái</th>
-                  <th></th>
+                  <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="requestsTable"></tbody>
@@ -173,7 +267,7 @@
                   <th>Giá chọn</th>
                   <th>Lý do chọn</th>
                   <th>Trạng thái</th>
-                  <th></th>
+                  <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="tendersTable"></tbody>
@@ -200,7 +294,7 @@
                   <th>Ngày giao dự kiến</th>
                   <th>Tổng tiền</th>
                   <th>Trạng thái</th>
-                  <th></th>
+                  <th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="ordersTable"></tbody>
@@ -246,7 +340,7 @@
                   <th>Ngày nhận</th>
                   <th>Chủ nhiệm nghiệm thu</th><th>Danh mục thực nhận</th><th>Tổng tiền hàng</th>
                   <th>Tình trạng</th>
-                  <th>Kết luận / Ghi chú</th><th></th>
+                  <th>Kết luận / Ghi chú</th><th>Thao tác</th>
                 </tr>
               </thead>
               <tbody id="receiptsTable"></tbody>
