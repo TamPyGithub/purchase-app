@@ -7,6 +7,36 @@
     <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./online.css" /><style>
 @media screen {
+:is(.modal-header,.document-print-toolbar){
+ display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap
+}
+:is(.modal-header,.document-print-toolbar)>:is(h2,h3,strong){
+ flex:1 1 180px;margin:0 auto 0 0;text-align:left
+}
+:is(.modal-header,.document-print-toolbar)>button,#printReport,#printInquiry{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:34px;width:auto;padding:0 13px;white-space:nowrap;
+ border:1px solid #cbdad8;border-radius:7px;background:white;color:#334f4d;
+ font:600 13px "Segoe UI",Arial,sans-serif
+}
+:is(.modal-header,.document-print-toolbar)>button:not(.document-print-button,#documentPrintConfirm){order:1}
+:is(.modal-header,.document-print-toolbar)>button::before,#printReport::before,#printInquiry::before{
+ content:"";width:17px;height:17px;flex:none;background:currentColor;
+ mask:var(--action-icon,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")) center/contain no-repeat
+}
+.modal-header .document-print-button,#documentPrintConfirm,#printReport,#printInquiry{
+ --action-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 8V3h12v5M6 17H3V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8h-3M6 14h12v7H6zM17 11h1'/%3E%3C/svg%3E");
+ background:#e6f5f0;color:#066753;border-color:#acd9ca
+}
+:is(.modal-header,.document-print-toolbar)>button:hover{color:#a0302b;background:#fff1ef;border-color:#efc4bf}
+:is(.modal-header .document-print-button,#documentPrintConfirm,#printReport,#printInquiry):hover:not(:disabled){
+ background:#087562;border-color:#087562;color:white
+}
+.document-print-toolbar button:disabled{opacity:.55;cursor:default}
+@media(max-width:520px){
+ :is(.modal-header,.document-print-toolbar)>button{padding:0 9px}
+ :is(.modal-header,.document-print-toolbar)>:is(h2,h3,strong){flex-basis:100%}
+}
 #reportsView .report-controls{align-items:center;gap:6px 10px;padding:6px 9px;margin-bottom:7px;border-radius:7px}
 #reportsView .report-controls label{display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:0;font-size:12px;color:var(--muted)}
 #reportsView .report-controls label:last-of-type{flex:1 1 265px}
@@ -149,12 +179,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button id="onlineReload" type="button" class="mini-button">Lấy dữ liệu mới nhất</button>
     </div>
   </div>
-  <dialog id="onlineMembers"><h2>Quản lý nhân viên</h2>
+  <dialog id="onlineMembers"><div class="modal-header"><h2>Quản lý nhân viên</h2>
+    <button id="onlineCloseMembers" class="ghost-button" type="button">Đóng</button></div>
     <p>Tạo tài khoản email và mật khẩu trong Supabase → Authentication → Users trước, rồi cấp quyền tại đây.</p>
     <form id="onlineMemberForm"><label>Email nhân viên<input name="email" type="email" required /></label>
       <button type="submit" class="primary-button">Cấp quyền nhân viên</button></form>
     <p id="onlineMemberMessage" role="status"></p><ul id="onlineMemberList"></ul>
-    <button id="onlineCloseMembers" class="ghost-button" type="button">Đóng</button>
   </dialog>
     <div class="app-shell" inert>
       <aside class="sidebar" aria-label="Điều hướng chính">
@@ -425,7 +455,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="cloudModal" data-kind="cloud">
         <div class="modal-header">
           <h3>Đồng bộ dữ liệu online</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <p class="form-hint">Nhập thông tin Supabase để nhiều người cùng dùng chung dữ liệu. Nếu để trống, app sẽ lưu riêng trên máy này.</p>
         <label>Supabase URL<input name="supabaseUrl" placeholder="https://ten-du-an.supabase.co" /></label>
@@ -436,7 +466,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="requestModal" data-kind="requests">
         <div class="modal-header">
           <h3 id="requestModalTitle">Tạo giấy xin mua hàng</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <div class="form-row">
           <label>Số giấy xin mua<input name="code" id="requestCodeInput" required placeholder="Nhập số giấy xin mua" /></label>
@@ -479,7 +509,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="orderModal" data-kind="orders">
         <div class="modal-header">
           <h3>Tạo hợp đồng mua hàng</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <label>Kết quả mở thầu<select name="tenderId" id="orderTenderSelect" required></select></label>
         <p class="form-hint" id="orderTenderHint">Chưa chọn kết quả mở thầu.</p>
@@ -524,7 +554,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="tenderModal" data-kind="tenders">
         <div class="modal-header">
           <h3>Ghi kết quả đấu thầu</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <label>Ngày đấu thầu<input id="tenderDate" name="tenderDate" type="date" required /></label>
         <label>Giấy xin mua đã duyệt<select name="requestId" id="tenderRequestSelect" required></select></label>
@@ -587,7 +617,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="supplierModal" data-kind="suppliers">
         <div class="modal-header">
           <h3 id="supplierModalTitle">Thêm nhà cung cấp</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <label>Tên nhà cung cấp<input name="name" required /></label>
         <label>Mã số thuế<input name="taxCode" type="text" maxlength="20" size="20" /></label>
@@ -603,7 +633,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="receiptModal" data-kind="receipts">
         <div class="modal-header">
           <h3>Biên bản Nghiệm thu hàng</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <div class="receipt-details">
           <label>Số hợp đồng<select name="orderId" id="receiptOrderSelect" required></select></label>
@@ -650,7 +680,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <form class="modal" id="paymentModal" data-kind="payments">
         <div class="modal-header">
           <h3 id="paymentModalTitle">Thêm chứng từ thanh toán</h3>
-          <button class="ghost-button close-modal" type="button">×</button>
+          <button class="ghost-button close-modal" type="button">Đóng</button>
         </div>
         <label>Loại chứng từ<select name="paymentType" id="paymentType"><option value="contract">Theo hợp đồng mua hàng</option><option value="other">Thanh toán khác</option></select></label>
         <div class="form-row">
@@ -695,20 +725,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </div>
 
     <dialog id="tenderSupplierPicker" aria-labelledby="tenderSupplierPickerTitle">
-      <div class="modal-header"><h3 id="tenderSupplierPickerTitle">Chọn nhà cung cấp</h3><button type="button" class="ghost-button" id="closeTenderSupplierPicker" aria-label="Đóng danh sách nhà cung cấp">×</button></div>
+      <div class="modal-header"><h3 id="tenderSupplierPickerTitle">Chọn nhà cung cấp</h3><button type="button" class="ghost-button" id="closeTenderSupplierPicker" aria-label="Đóng danh sách nhà cung cấp">Đóng</button></div>
       <label>Tìm kiếm nhà cung cấp<input id="tenderSupplierQuery" type="search" placeholder="Nhập tên hoặc mã số thuế..." autocomplete="off" /></label>
       <p id="tenderSupplierCount" role="status"></p>
       <div class="tender-supplier-results table-wrap"><table><thead><tr><th>Nhà cung cấp</th><th>Mã số thuế</th><th></th></tr></thead><tbody id="tenderSupplierResults"></tbody></table></div>
     </dialog>
     <dialog id="paymentPayeeAdd" aria-labelledby="paymentPayeeAddTitle"><form id="paymentPayeeAddForm">
-      <div class="modal-header"><h3 id="paymentPayeeAddTitle">Thêm đơn vị/người nhận tiền</h3><button type="button" class="ghost-button" id="closePaymentPayeeAdd" aria-label="Đóng thêm người nhận">×</button></div>
+      <div class="modal-header"><h3 id="paymentPayeeAddTitle">Thêm đơn vị/người nhận tiền</h3><button type="button" class="ghost-button" id="closePaymentPayeeAdd" aria-label="Đóng thêm người nhận">Đóng</button></div>
       <label>Tên đơn vị/người nhận tiền<input name="name" required maxlength="200" /></label>
       <label>Mã số thuế (nếu có)<input name="taxCode" maxlength="20" /></label>
       <p id="paymentPayeeAddError" role="alert"></p><p>Hồ sơ mới được lưu khi bạn lưu chứng từ thanh toán.</p>
       <button type="submit" class="primary-button">Thêm và chọn</button>
     </form></dialog>
     <dialog id="departmentPicker" aria-labelledby="departmentPickerTitle">
-      <div class="modal-header"><h3 id="departmentPickerTitle">Chọn phòng ban</h3><button type="button" class="ghost-button" id="closeDepartmentPicker" aria-label="Đóng danh sách phòng ban">×</button></div>
+      <div class="modal-header"><h3 id="departmentPickerTitle">Chọn phòng ban</h3><button type="button" class="ghost-button" id="closeDepartmentPicker" aria-label="Đóng danh sách phòng ban">Đóng</button></div>
       <label>Tìm kiếm phòng ban<input id="departmentQuery" type="search" placeholder="Nhập tên phòng ban..." autocomplete="off" /></label>
       <p id="departmentCount" role="status"></p>
       <div class="department-results table-wrap"><table><thead><tr><th>Phòng ban</th><th></th></tr></thead><tbody id="departmentResults"></tbody></table></div>
@@ -716,7 +746,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </dialog>
     <dialog id="departmentAdd" aria-labelledby="departmentAddTitle">
       <form id="departmentAddForm">
-        <div class="modal-header"><h3 id="departmentAddTitle">Thêm phòng ban mới</h3><button type="button" class="ghost-button" id="closeDepartmentAdd" aria-label="Đóng thêm phòng ban">×</button></div>
+        <div class="modal-header"><h3 id="departmentAddTitle">Thêm phòng ban mới</h3><button type="button" class="ghost-button" id="closeDepartmentAdd" aria-label="Đóng thêm phòng ban">Đóng</button></div>
         <label>Tên phòng ban<input id="newDepartmentName" required maxlength="150" autocomplete="off" /></label>
         <p>Phòng ban mới được lưu cùng chứng từ đang nhập và có thể chọn lại cho các chứng từ sau.</p>
         <button type="submit" class="primary-button">Thêm và chọn</button>
