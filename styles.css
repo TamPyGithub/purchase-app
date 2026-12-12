@@ -1121,3 +1121,16 @@ textarea {
 .inquiry-branch { margin-top:24px; padding-top:8px; border-top:2px solid #dce5dc; }
 .inquiry-missing { background:#fff7e4; border-left:3px solid #bb8225; padding:12px; border-radius:4px; }
 @media(max-width:650px) { .inquiry-card dl {grid-template-columns:1fr} .inquiry-timeline {padding-left:10px} }
+
+@media print {
+  #reportOutput header {
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center;
+    gap:1pt 5pt; margin:0 0 4pt; line-height:1.18;
+    break-inside:avoid; break-after:avoid;
+  }
+  #reportOutput header h2 { margin:0; font-size:10.5pt; }
+  #reportOutput header p { margin:0; font-size:7.5pt; overflow-wrap:anywhere; min-width:0; }
+  #reportOutput header .report-basis { order:1; flex-basis:100%; font-size:7.25pt; }
+  #reportOutput :is(th,td) { padding:1.5px 3px; line-height:1.2; }
+  #reportOutput th:first-child { padding-inline:0; white-space:nowrap; }
+}
